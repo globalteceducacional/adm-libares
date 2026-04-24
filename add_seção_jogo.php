@@ -1,0 +1,119 @@
+<?php
+header('Content-Type: text/html; charset=utf8');
+$page_title = (isset($_GET['section_id'])) ? 'Editar Seção' : 'Adicionar Seção';
+include("includes/header.php");
+
+if (isset($_POST['submit']) and isset($_GET['add'])  && PURCHASE == '') {
+    if (
+        empty(validate_input($_POST['section_title'])) ||
+        (!isset($_POST['section_books']) || count($_POST['section_books']) <= 0)
+    ) {
+        $_SESSION['msg'] = "15";
+        $_SESSION['class'] = 'error';
+        header("Location:add_seção_jogo.php?add=yes");
+        exit;
+    }
+
+    // Tratamento de caracteres especiais
+    $section_title = mysqli_real_escape_string($mysqli, $_POST['section_title']);
+
+    $data = array(
+        'section_title' =>  $section_title,
+        'section_books' =>  implode(',', $_POST['section_books'])
+    );
+
+    $qry = Insert('Seções_jogo', $data);
+    $_SESSION['msg'] = "10";
+    header("Location:secoes_jogo.php");
+    exit;
+}
+
+$count = 0;
+if (isset($_GET['section_id'])) {
+    $qry = "SELECT * FROM Seções_jogo where id='" . $_GET['section_id'] . "'";
+    $result = mysqli_query($mysqli, $qry);
+    $row = mysqli_fetch_assoc($result);
+    $count = $result->num_rows;
+}
+
+if (isset($_POST['submit']) and isset($_POST['section_id']) && PURCHASE == '') {
+    if (
+        empty(validate_input($_POST['section_title'])) ||
+        (!isset($_POST['section_books']) || count($_POST['section_books']) <= 0)
+    ) {
+        $_SESSION['msg'] = "15";
+        $_SESSION['class'] = 'error';
+        header("Location:add_seção_jogo.php?section_id=" . $_POST['section_id']);
+        exit;
+    }
+
+    // Tratamento de caracteres especiais
+    $section_title = mysqli_real_escape_string($mysqli, $_POST['section_title']);
+
+    $data = array(
+        'section_title' =>  $section_title,
+        'section_books' =>  implode(',', $_POST['section_books'])
+    );
+
+    $section_edit = Update('Seções_jogo', $data, "WHERE id = '" . $_POST['section_id'] . "'");
+
+    $_SESSION['msg'] = "11";
+    header("Location:secoes_jogo.php");
+    exit;
+}
+?>
+<main id="main" class="main">
+    <section class="section">
+        <div class="row  g-3">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body g-3"><br>
+                        <div class="pagetitle mb-5">
+                            <h1><?php _e($page_title); ?></h1>
+                        </div><!-- End Page Title -->
+                        <!-- Floating Labels Form -->
+                        <form class="row g-3" action="" method="post" enctype="multipart/form-data">
+                            <br><br>
+                            <?php if (isset($_GET['section_id'])) { ?>
+                                <input type="hidden" name="section_id" value="<?php _e($_GET['section_id']); ?>" />
+                            <?php } ?>
+                            <div class="col-12">
+                                <label for="inputNanme4" class="form-label">Título da Seção</label>
+                                <input type="text" class="form-control" name="section_title" id="floatingName" value="<?php if ($count > 0) {
+                                                                                                                            _e($row['section_title']);
+                                                                                                                        } ?>" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label for="inputNanme4" class="form-label">jogos</label>
+                                <select name="section_books[]" multiple="" class="form-control label ui selection fluid dropdown">
+                                    <option value="" disabled>--Selecionar jogo--</option>
+                                    <?php
+                                    $sql = "SELECT * FROM Jogos WHERE Jogos.`status`='1' ORDER BY `id` DESC";
+                                    $res = mysqli_query($mysqli, $sql);
+                                    while ($row_books = mysqli_fetch_array($res)) {
+                                        $selected = '';
+                                        if ($count > 0) {
+                                            $section_books = explode(',', $row['section_books']);
+                                            if (in_array($row_books['id'], $section_books)) {
+                                                $selected = 'selected';
+                                            }
+                                        }
+                                    ?>
+                                        <option value="<?php _e($row_books['id']); ?>" <?php echo $selected; ?>><?php _e($row_books['book_title']); ?></option>
+                                    <?php }
+                                    mysqli_free_result($res);
+                                    ?>
+                                </select>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" name="submit" class="btn button btn-primary <?php _e(PURCHASE); ?>">Salvar</button>
+                                <button type="reset" class="btn btn-secondary">Resetar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main><!-- End #main -->
+<?php include("includes/footer.php"); ?>

@@ -1,0 +1,17 @@
+# Credenciais locais — copiar de connection.example.php
+includes/connection.php
+
+# Ambiente
+.env
+.env.*
+
+# SO e IDEs
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# PHP / Composer (se usar)
+/vendor/

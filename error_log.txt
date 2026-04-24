@@ -1,0 +1,19 @@
+[19-Mar-2025 20:49:49 UTC] PHP Warning:  imagecreatefromjpeg(): gd-jpeg: JPEG library reports unrecoverable error: Not a JPEG file: starts with 0x00 0x00 in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php on line 330
+[19-Mar-2025 20:49:49 UTC] PHP Warning:  imagecreatefromjpeg(): &quot;images/46056_00-favicon.ico&quot; is not a valid JPEG file in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php on line 330
+[19-Mar-2025 20:49:49 UTC] PHP Fatal error:  Uncaught TypeError: imagecopyresized(): Argument #2 ($src_image) must be of type GdImage, bool given in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php:333
+Stack trace:
+#0 /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php(333): imagecopyresized()
+#1 /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/auto_cadastro_site.php(32): create_thumb_image()
+#2 /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/auto_cadastro_site.php(703): download_image()
+#3 {main}
+  thrown in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php on line 333
+[19-Mar-2025 20:49:54 UTC] PHP Warning:  imagecreatefromjpeg(): gd-jpeg: JPEG library reports unrecoverable error: Not a JPEG file: starts with 0x00 0x00 in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php on line 330
+[19-Mar-2025 20:49:54 UTC] PHP Warning:  imagecreatefromjpeg(): &quot;images/98700_00-favicon.ico&quot; is not a valid JPEG file in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php on line 330
+[19-Mar-2025 20:49:54 UTC] PHP Fatal error:  Uncaught TypeError: imagecopyresized(): Argument #2 ($src_image) must be of type GdImage, bool given in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php:333
+Stack trace:
+#0 /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php(333): imagecopyresized()
+#1 /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/auto_cadastro_site.php(32): create_thumb_image()
+#2 /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/auto_cadastro_site.php(703): download_image()
+#3 {main}
+  thrown in /home/u778451386/domains/alenxandriaglobaltec.com/public_html/ebook/includes/function.php on line 333
+[19-Mar-2025 20:50:12 UTC] Erro ao cadastrar site: Erro ao inserir no banco de dados
